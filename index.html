@@ -9,22 +9,24 @@
 <body>
   <main class="shell">
     <header class="hero">
-      <div class="eyebrow">五阶装备评分</div>
+      <div class="eyebrow">装备灵锻与重铸</div>
       <h1>海贼内部使用</h1>
-      <p>选装备，填入属性数值与效果，即时查看评分和回收材料。</p>
+      <p id="hero-intro">选装备，填入属性数值与效果，即时查看评分和回收材料。</p>
     </header>
 
     <div class="layout">
       <section class="card editor">
         <div class="section-head"><span>01</span><h2>选择装备</h2></div>
+        <div class="field-title">装备阶数</div>
+        <div id="tiers" class="tiers" aria-label="装备阶数"></div>
         <div id="positions" class="positions" aria-label="装备部位"></div>
         <label class="field-title" for="gear">装备名称</label>
         <select id="gear"></select>
 
-        <div class="section-head spaced"><span>02</span><h2>基础属性</h2><small>2 条，每条最高 50 分</small></div>
+        <div id="base-head" class="section-head spaced"><span>02</span><h2>基础属性</h2><small>2 条，每条最高 50 分</small></div>
         <div id="base-fields" class="field-list"></div>
 
-        <div class="section-head spaced"><span>03</span><h2>附加属性</h2><small>最多 8 条，每条最高 50 分</small></div>
+        <div class="section-head spaced"><span>03</span><h2>附加属性</h2><small id="extra-head-note">最多 8 条，每条最高 50 分</small></div>
         <div class="count-control">
           <label for="count">附加属性条数 <strong id="count-display">0</strong></label>
           <input id="count" type="range" min="0" max="8" step="1" value="0">
@@ -37,10 +39,10 @@
           <div><label class="field-title" for="special">特效</label><select id="special"></select></div>
           <div><label class="field-title" for="power">武效</label><select id="power"></select></div>
         </div>
-        <p class="note">效果选项根据装备和附加属性条数筛选；没有效果请选择“无”。</p>
+        <p class="note">效果选项根据装备和附加属性条数筛选；没有效果请选择“无”。没有对应的特效或武效时，不能进行对应类型的灵锻。</p>
       </section>
 
-      <aside class="card result" aria-live="polite">
+      <aside id="score-card" class="card result" aria-live="polite">
         <div class="result-kicker">装备评分</div>
         <div class="score-line"><strong id="score">0</strong><span> / 1000</span></div>
         <div class="score-track"><span id="score-fill"></span></div>
@@ -54,11 +56,24 @@
         <div class="reward" id="reward"></div>
       </aside>
     </div>
-    <section class="card forecast" aria-live="polite">
+    <section id="forecast-card" class="card forecast" aria-live="polite">
       <div class="section-head"><span>05</span><h2>是否值得继续熔铸？</h2></div>
       <p class="forecast-intro">对比现在直接分解，与消耗一次熔铸材料后再分解。结果为概率估算。</p>
       <div id="melt-summary" class="melt-summary"></div>
       <div id="melt-results" class="melt-results"></div>
+    </section>
+    <section class="card forge" aria-live="polite">
+      <div class="section-head"><span>06</span><h2>灵锻与重铸</h2></div>
+      <div class="forge-grid">
+        <div id="spirit-panel" class="forge-block" hidden>
+          <h3>灵锻结果</h3>
+          <div id="spirit-results"></div>
+        </div>
+        <div class="forge-block">
+          <h3>重铸附加属性</h3>
+          <div id="reforge-result"></div>
+        </div>
+      </div>
     </section>
     <footer>婉婉支持</footer>
   </main>
